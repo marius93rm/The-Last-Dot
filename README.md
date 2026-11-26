@@ -10,6 +10,10 @@
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-b13b20?style=flat-square"></a>
 </p>
 
+<p align="center">
+  <a href="https://marius93rm.github.io/The-Last-Dot/">Open the live version →</a>
+</p>
+
 ![Annual view showing a lifetime as colored, filled and hollow dots, with days lived and days left at the top](docs/images/years.png)
 
 Enter your date of birth. Imagine living to 90 years and one day. The entire interval fits on your screen, down to the individual day. A filled dot marks time lived; a hollow dot marks time ahead. A red outline marks the period you are in.
