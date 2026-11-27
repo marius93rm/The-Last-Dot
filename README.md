@@ -58,6 +58,7 @@ Open <http://localhost:8000>. Change the example birth date to your own. The cal
 <img src="docs/images/mobile.png" alt="The annual view on a narrow phone screen" width="220" align="right">
 
 - **Rendering:** Three.js r160 point cloud with a custom shader, plus a Canvas 2D fallback if WebGL or the CDN is unavailable.
+- **Spatial motion:** a subtle perspective particle field drifts behind the timeline and responds to pointer movement. It pauses for reduced-motion preferences and while the page is hidden; the Canvas fallback keeps the timeline available without the 3D layer.
 - **Calendar:** UTC arithmetic over calendar dates, anchored to the device's local day. Intervals are clipped at birth and at the hypothetical end, with leap days retained.
 - **Layout:** responsive packing of calendar groups in the available viewport; no scrolling is required in the tested viewports.
 - **Life stages:** eight illustrative age bands; the percentage measures elapsed days in each band, not the share of the entire life.

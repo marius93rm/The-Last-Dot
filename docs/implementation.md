@@ -15,4 +15,4 @@ The app is a self-contained HTML page. `periods()` generates chronological half-
 
 ## Rendering and testing
 
-Three.js is pinned to 0.160.1 via jsDelivr. The offline fallback does not require the CDN. Canvas rendering, calendar grouping and navigation are covered by the smoke suite. The shader path still requires validation with a WebGL-enabled browser and CDN access. Screenshots use the example birth date 1 January 1990 and a fixed reference date of 27 November 2026.
+Three.js is pinned to 0.160.1 via jsDelivr; the Canvas fallback does not require the CDN. The WebGL renderer adds a low-contrast perspective particle field behind the calendar dots. Its depth drift and pointer parallax are decorative; they do not change calendar coordinates or interaction targets. Animation pauses when the document is hidden or the device requests reduced motion. The Canvas fallback omits the spatial layer and keeps the timeline static. The shader path, including the new spatial field, still requires visual validation with WebGL and CDN access. Screenshots use the example birth date 1 January 1990 and a fixed reference date of 27 November 2026.
