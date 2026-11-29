@@ -55,6 +55,8 @@ button, input { font: inherit; color: inherit; }
 button { background: none; border: 0; cursor: pointer; }
 button:disabled { opacity: .3; cursor: default; }
 button:focus-visible, input:focus-visible, #stage:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+button:not(:disabled) { -webkit-tap-highlight-color: transparent; }
+button:not(:disabled):active { transform: translateY(1px); }
 main {
   width: 100%; height: 100%; height: 100dvh; min-height: 0;
   display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto;
@@ -72,12 +74,12 @@ h1 { margin: 0; color: var(--muted); font: 700 11px/1.1 var(--mono); letter-spac
 h1 span { color: var(--accent); }
 .horizon { display: flex; align-items: baseline; gap: .16em; margin: 0; white-space: nowrap; font: 900 clamp(28px, 4.4vw, 62px)/.9 var(--mono); letter-spacing: -.1em; text-transform: uppercase; }
 .here { display: inline-block; color: var(--accent); font: 900 .68em/1 var(--mono); letter-spacing: -.1em; transform: none; }
-.dek { max-width: 440px; margin: 1px 0 0; color: var(--muted); font-size: clamp(10px, .95vw, 12px); line-height: 1.35; }
+.dek { max-width: 440px; margin: 1px 0 0; color: var(--muted); font-size: clamp(11px, .95vw, 12px); line-height: 1.35; }
 .birth { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; padding-bottom: 2px; }
-.label { color: var(--muted); font: 10px/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.label { color: var(--muted); font: 11px/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
 input[type=date] { width: 100%; max-width: 174px; min-width: 0; padding: 5px 0 6px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; color: var(--ink); font: 16px/1.2 var(--mono); }
 input::-webkit-calendar-picker-indicator { opacity: .8; cursor: pointer; }
-.birth-date { display: flex; align-items: center; justify-content: space-between; width: 100%; max-width: 174px; min-width: 0; padding: 5px 0 6px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; color: var(--ink); text-align: left; font: 16px/1.2 var(--mono); }
+.birth-date { display: flex; align-items: center; justify-content: space-between; width: 100%; max-width: 174px; min-width: 0; min-height: 44px; padding: 5px 0 6px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; color: var(--ink); text-align: left; font: 16px/1.2 var(--mono); }
 .birth-date:hover { color: var(--accent); }
 .birth-chevron { color: var(--muted); font-size: 12px; }
 .birth-input[hidden] { display: none; }
@@ -88,18 +90,18 @@ input::-webkit-calendar-picker-indicator { opacity: .8; cursor: pointer; }
 .birth-dialog-copy { max-width: 34em; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
 .date-wheels { display: grid; grid-template-columns: .8fr 1.4fr 1.1fr; gap: 8px; margin: 24px 0 12px; }
 .wheel-column { min-width: 0; }
-.wheel-label { display: block; margin-bottom: 7px; color: var(--muted); text-align: center; font: 9px/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.wheel-label { display: block; margin-bottom: 7px; color: var(--muted); text-align: center; font: 11px/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
 .wheel-window { position: relative; min-width: 0; }
-.date-wheel { height: 180px; overflow-y: auto; padding: 72px 0; background: color-mix(in srgb, var(--stage) 56%, transparent); overscroll-behavior: contain; scroll-snap-type: y mandatory; scrollbar-width: none; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent); }
+.date-wheel { height: 196px; overflow-y: auto; padding: 76px 0; background: color-mix(in srgb, var(--stage) 56%, transparent); overscroll-behavior: contain; scroll-snap-type: y mandatory; scrollbar-width: none; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent); }
 .date-wheel::-webkit-scrollbar { display: none; }
-.wheel-option { height: 36px; color: var(--muted); cursor: pointer; font: 13px/36px var(--mono); opacity: .52; scroll-snap-align: center; text-align: center; user-select: none; }
+.wheel-option { height: 44px; color: var(--muted); cursor: pointer; font: 13px/44px var(--mono); opacity: .52; scroll-snap-align: center; text-align: center; user-select: none; }
 .wheel-option[aria-selected="true"] { color: var(--accent); font-weight: 700; opacity: 1; }
-.wheel-window::after { position: absolute; inset: 72px 2px auto; height: 36px; border-block: 1px solid var(--line); background: color-mix(in srgb, var(--ink) 5%, transparent); content: ""; pointer-events: none; }
+.wheel-window::after { position: absolute; inset: 76px 2px auto; height: 44px; border-block: 1px solid var(--line); background: color-mix(in srgb, var(--ink) 5%, transparent); content: ""; pointer-events: none; }
 .birth-summary { min-height: 16px; margin: 4px 0 0; color: var(--ink); text-align: center; font: 11px/1.4 var(--mono); }
 .birth-error { margin: 8px 0 0; color: var(--accent); text-align: center; font-size: 11px; }
 .birth-error[hidden] { display: none; }
 .birth-dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 22px; }
-.birth-dialog-actions button { min-height: 38px; padding: 0 14px; border: 1px solid var(--line); color: var(--ink); font: 10px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.birth-dialog-actions button { min-height: 44px; padding: 0 14px; border: 1px solid var(--line); color: var(--ink); font: 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
 .birth-dialog-actions button:hover:not(:disabled) { background: color-mix(in srgb, var(--ink) 9%, transparent); }
 .birth-dialog-actions .primary { border-color: var(--accent); background: var(--accent); color: var(--paper); }
 .birth-dialog-actions .primary:hover:not(:disabled) { background: color-mix(in srgb, var(--accent) 88%, var(--ink)); }
@@ -111,17 +113,17 @@ input::-webkit-calendar-picker-indicator { opacity: .8; cursor: pointer; }
 .text-dialog-copy { max-width: 54em; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
 .text-page-status { margin: 0; color: var(--muted); font: 11px/1.3 var(--mono); }
 .text-period-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.text-period-nav button, .text-dialog-actions button { min-height: 38px; padding: 0 12px; border: 1px solid var(--line); color: var(--ink); font: 10px/1 var(--mono); letter-spacing: .04em; text-transform: uppercase; }
+.text-period-nav button, .text-dialog-actions button { min-height: 44px; padding: 0 12px; border: 1px solid var(--line); color: var(--ink); font: 11px/1 var(--mono); letter-spacing: .04em; text-transform: uppercase; }
 .text-period-nav button:hover:not(:disabled), .text-dialog-actions button:hover { background: color-mix(in srgb, var(--ink) 9%, transparent); }
 .text-period-nav button:disabled { cursor: not-allowed; opacity: .38; }
 .text-periods { display: grid; gap: 4px; max-height: min(56dvh, 480px); min-height: 120px; margin: 0; padding: 0 4px 0 0; overflow: auto; list-style: none; overscroll-behavior: contain; }
-.text-period-button { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 8px; width: 100%; min-height: 42px; padding: 7px 9px; border-bottom: 1px solid var(--line); color: var(--ink); text-align: left; }
+.text-period-button { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 8px; width: 100%; min-height: 48px; padding: 7px 9px; border-bottom: 1px solid var(--line); color: var(--ink); text-align: left; }
 .text-period-button:hover, .text-period-button[aria-current="true"] { background: color-mix(in srgb, var(--accent) 12%, transparent); }
 .text-period-title { overflow: hidden; font: 12px/1.3 Arial, sans-serif; text-overflow: ellipsis; white-space: nowrap; }
-.text-period-dates, .text-period-state { color: var(--muted); font: 10px/1.3 var(--mono); white-space: nowrap; }
+.text-period-dates, .text-period-state { color: var(--muted); font: 11px/1.3 var(--mono); white-space: nowrap; }
 .text-period-state[data-status="current"] { color: var(--accent); }
 .text-dialog-actions { display: flex; justify-content: flex-end; }
-.end-date { color: var(--muted); font: 10px/1.2 var(--mono); }
+.end-date { color: var(--muted); font: 11px/1.2 var(--mono); }
 .stats { display: flex; align-items: end; justify-content: space-between; gap: clamp(10px, 1.8vw, 26px); min-width: 0; }
 .stat { display: grid; gap: 7px; min-width: 0; }
 .stat + .stat { padding-left: clamp(12px, 1.7vw, 24px); border-left: 1px solid var(--line); }
@@ -142,28 +144,30 @@ canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%
 .legend.season { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .key { display: grid; grid-template-columns: 10px 1fr; gap: 5px 7px; align-items: center; min-width: 0; }
 .key-dot { width: 9px; height: 9px; background: var(--dot); }
-.key-name { overflow: hidden; color: var(--muted); font: 10px/1.1 Arial, sans-serif; text-overflow: ellipsis; white-space: nowrap; }
+.key-name { overflow: hidden; color: var(--muted); font: 11px/1.1 Arial, sans-serif; text-overflow: ellipsis; white-space: nowrap; }
 .key-data { grid-column: 2; color: var(--ink); font: 600 clamp(12px, 1.35vw, 19px)/1 var(--mono); letter-spacing: -.055em; white-space: nowrap; }
 .key-data .mark { width: 7px; height: 7px; }
 .key-data .pair { display: inline-flex; align-items: center; gap: 3px; }
 .key-data .pair + .pair { margin-left: 8px; }
 .scale-meta { display: grid; align-content: center; gap: 4px; min-width: 0; }
-.scale-info { color: var(--ink); font: 10px/1.2 var(--mono); }
-.scale-note { color: var(--muted); font: 9px/1.2 var(--mono); }
+.scale-info { color: var(--ink); font: 11px/1.2 var(--mono); }
+.scale-note { color: var(--muted); font: 11px/1.2 var(--mono); }
 footer { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 14px; padding-top: 1px; }
 .zoom { display: flex; align-items: center; justify-self: center; overflow: hidden; border: 1px solid var(--line); }
-.zoom button { width: 40px; height: 38px; color: var(--ink); font: 24px/1 Arial, sans-serif; }
+.zoom button { width: 44px; height: 44px; color: var(--ink); font: 24px/1 Arial, sans-serif; }
 .zoom button:hover:not(:disabled), .share:hover, .theme-mode:hover, .fullscreen:hover { background: color-mix(in srgb, var(--ink) 9%, transparent); }
-.unit { display: grid; min-width: 112px; height: 38px; place-items: center; border-inline: 1px solid var(--line); color: var(--ink); font: 700 11px/1.2 var(--mono); letter-spacing: .04em; }
+.unit { display: grid; min-width: 112px; height: 44px; place-items: center; border-inline: 1px solid var(--line); color: var(--ink); font: 700 11px/1.2 var(--mono); letter-spacing: .04em; }
 .actions { display: flex; align-items: center; gap: 6px; justify-self: end; }
-.share, .theme-mode, .fullscreen, .text-view { height: 38px; border: 1px solid var(--line); color: var(--ink); }
-.share, .theme-mode { padding: 0 10px; font: 10px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
-.fullscreen, .text-view { display: grid; width: 38px; place-items: center; }
+.share, .theme-mode, .fullscreen, .text-view { min-height: 44px; border: 1px solid var(--line); color: var(--ink); }
+.share, .theme-mode { padding: 0 10px; font: 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.fullscreen, .text-view { display: grid; width: 44px; place-items: center; }
 .fullscreen svg, .text-view svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: square; }
 .share:hover, .theme-mode:hover, .fullscreen:hover, .text-view:hover { background: color-mix(in srgb, var(--ink) 9%, transparent); }
+#share-feedback { position: fixed; z-index: 10; right: 12px; bottom: max(72px, calc(env(safe-area-inset-bottom) + 68px)); left: 12px; width: fit-content; max-width: min(440px, calc(100vw - 24px)); margin-inline: auto; padding: 10px 14px; border: 1px solid var(--line); background: var(--ink); color: var(--paper); box-shadow: 0 8px 28px rgb(0 0 0 / .28); font: 12px/1.4 Arial, sans-serif; }
+#share-feedback[hidden] { display: none; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 850px) {
-  main { padding: 12px 14px; gap: 7px; }
+  main { padding: max(12px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left)); gap: 7px; }
   header { grid-template-columns: minmax(0, 1.15fr) minmax(150px, .85fr); gap: 10px 18px; padding-bottom: 10px; }
   .identity { grid-column: 1 / -1; gap: 6px; }
   .horizon { font-size: clamp(34px, 7.2vw, 58px); }
@@ -174,42 +178,45 @@ footer { display: grid; grid-template-columns: 1fr auto auto; align-items: cente
   .legend { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px 9px; }
   .legend.season { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .key { gap: 3px 5px; }
-  .key-name { font-size: 9px; }
+  .key-name { font-size: 11px; }
   .key-data { font-size: 13px; }
 }
 @media (max-width: 500px) {
   main { padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(9px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left)); gap: 5px; }
   header { grid-template-columns: minmax(0, 1fr) auto; gap: 9px 10px; padding: 2px 0 9px; }
   .identity { grid-column: 1 / -1; gap: 5px; }
-  h1 { font-size: 9px; }
+  h1 { font-size: 11px; }
   .horizon { gap: .14em; font-size: clamp(34px, 9vw, 43px); }
   .here { font-size: .66em; }
-  .dek { max-width: 330px; font-size: 9px; }
+  .dek { max-width: 330px; font-size: 11px; }
   .birth { grid-column: 1; gap: 4px; }
-  .label { font-size: 8px; }
-  .birth-date { max-width: 134px; padding: 3px 0 4px; font-size: 13px; }
+  .label { font-size: 11px; }
+  .birth-date { max-width: 160px; padding: 3px 0 4px; font-size: 14px; }
   .birth-dialog-content { padding: 20px; }
   .date-wheels { gap: 4px; margin-top: 20px; }
-  .end-date { font-size: 8px; }
+  .end-date { font-size: 11px; }
   .stats { grid-column: 2; gap: 7px; }
   .stat { gap: 5px; }
   .stat + .stat { padding-left: 8px; }
-  .stat-label { gap: 4px; font-size: 8px; }
+  .stat-label { gap: 4px; font-size: 11px; }
   .mark { width: 7px; height: 7px; }
   .value { font-size: clamp(23px, 6.1vw, 30px); }
   .legend { gap: 5px 4px; padding: 6px 0 2px; }
   .legend.season { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .key { grid-template-columns: 8px 1fr; gap: 3px 4px; }
   .key-dot { width: 8px; height: 8px; }
-  .key-name { font-size: 8px; }
+  .key-name { font-size: 11px; }
   .key-data { font-size: 11px; }
-  footer { grid-template-columns: minmax(58px, 1fr) auto auto; gap: 5px; }
-  .scale-info { font-size: 8px; }
-  .scale-note { font-size: 7px; }
-  .zoom button { width: 30px; height: 32px; font-size: 20px; }
-  .unit { min-width: 78px; height: 32px; font-size: 10px; }
-  .share, .theme-mode { height: 32px; padding: 0 6px; font-size: 8px; }
-  .fullscreen, .text-view { width: 32px; height: 32px; }
+  footer { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "meta zoom" "actions actions"; gap: 8px 5px; }
+  .scale-meta { grid-area: meta; }
+  .scale-info { font-size: 11px; }
+  .scale-note { font-size: 11px; }
+  .zoom { grid-area: zoom; justify-self: end; }
+  .zoom button { width: 44px; height: 44px; font-size: 22px; }
+  .unit { min-width: 78px; height: 44px; font-size: 11px; }
+  .actions { grid-area: actions; width: min(100%, 320px); justify-self: center; justify-content: space-between; gap: 4px; }
+  .share, .theme-mode { min-height: 44px; padding: 0 8px; font-size: 11px; }
+  .fullscreen, .text-view { width: 44px; min-height: 44px; }
   .text-dialog-content { gap: 9px; padding: 16px; }
   .text-period-button { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; gap: 3px 8px; }
   .text-period-title { grid-column: 1; grid-row: 1; overflow: visible; text-overflow: clip; white-space: normal; }
@@ -218,42 +225,46 @@ footer { display: grid; grid-template-columns: 1fr auto auto; align-items: cente
 }
 @media (max-width: 360px) {
   .scale-meta { display: none; }
-  footer { grid-template-columns: auto auto; justify-content: space-between; gap: 4px; }
-  .actions { gap: 2px; }
-  .zoom button { width: 27px; }
+  footer { grid-template-columns: 1fr; grid-template-areas: "zoom" "actions"; justify-content: stretch; gap: 8px; }
+  .zoom { justify-self: center; }
+  .actions { gap: 4px; }
   .unit { min-width: 66px; }
 }
 @media (max-height: 480px) and (min-width: 501px) {
-  main { padding: 6px 12px; gap: 4px; }
+  main { padding: max(6px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); gap: 4px; }
   header { grid-template-columns: minmax(190px, 1fr) minmax(135px, .55fr) minmax(270px, 1fr); gap: 10px; padding: 1px 0 6px; }
   .identity { grid-column: auto; gap: 4px; }
-  h1 { font-size: 9px; }
+  h1 { font-size: 11px; }
   .horizon { font-size: clamp(27px, 3.6vw, 34px); }
   .dek { display: none; }
   .birth { gap: 3px; }
-  .label, .end-date { font-size: 8px; }
+  .label, .end-date { font-size: 11px; }
   .birth-date { padding: 2px 0; font-size: 13px; }
   .birth-dialog-content { padding: 18px; }
-  .date-wheel { height: 156px; padding: 60px 0; }
-  .wheel-window::after { top: 60px; }
+  .date-wheel { height: 172px; padding: 64px 0; }
+  .wheel-window::after { top: 64px; }
   .stats { gap: 8px; }
   .stat { gap: 4px; }
   .value { font-size: 28px; }
-  .stat-label { font-size: 9px; }
+  .stat-label { font-size: 11px; }
   .legend { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; padding: 5px 0 3px; }
   .legend.season { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .key-name { font-size: 8px; }
-  .key-data { font-size: 10px; }
-  .zoom button, .unit, .share, .theme-mode, .fullscreen, .text-view { height: 30px; }
-  .zoom button { width: 32px; }
+  .key-name { font-size: 11px; }
+  .key-data { font-size: 11px; }
+  .zoom button, .unit, .share, .theme-mode, .fullscreen, .text-view { min-height: 44px; }
+  .zoom button { width: 44px; }
   .unit { min-width: 92px; }
-  .fullscreen, .text-view { width: 30px; }
+  .fullscreen, .text-view { width: 44px; }
   .text-dialog-content { gap: 9px; padding: 16px; }
   .text-period-button { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto; gap: 3px 8px; }
   .text-period-title { grid-column: 1; grid-row: 1; overflow: visible; text-overflow: clip; white-space: normal; }
   .text-period-dates { grid-column: 1; grid-row: 2; white-space: normal; }
   .text-period-state { grid-column: 2; grid-row: 1 / span 2; }
-  .scale-note { font-size: 8px; }
+  .scale-note { font-size: 11px; }
+}
+@media (max-height: 560px) {
+  html, body { height: auto; min-height: 100%; overflow-x: hidden; overflow-y: auto; }
+  main { height: auto; min-height: 100dvh; grid-template-rows: auto minmax(220px, 1fr) auto auto; overflow: visible; }
 }
 </style></head><body><main>
 <header>
@@ -274,8 +285,9 @@ footer { display: grid; grid-template-columns: 1fr auto auto; align-items: cente
   </div>
 </header>
 <div id="stage" tabindex="0" role="region" aria-label="Life timeline. Use plus and minus to change scale, arrow keys to explore, or open the text view." aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home End + -"><canvas id="gl" aria-hidden="true"></canvas><canvas id="overlay" aria-hidden="true"></canvas><div class="tooltip" id="tooltip" hidden></div></div>
-<div class="legend" id="legend" aria-label="Life stages"></div><footer><div class="scale-meta"><span class="scale-info" id="scaleInfo"></span><span class="scale-note">A thought experiment, not a forecast.</span></div><div class="zoom" role="group" aria-label="Time scale"><button id="minus" aria-label="Zoom out">−</button><span class="unit" id="unit" aria-live="polite">Years</span><button id="plus" aria-label="Zoom in">+</button></div><div class="actions"><button class="text-view" id="text-view-open" type="button" aria-label="Open text view of timeline" title="Browse timeline as text"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><path d="M1.5 6h.01M1.5 12h.01M1.5 18h.01"/></svg></button><button class="theme-mode" id="themeMode" type="button" aria-label="Theme mode: automatic. Activate for light theme" aria-pressed="false" title="Follow your device appearance">Auto</button><button class="share" id="share" type="button" aria-label="Share this timeline. The link includes your date of birth and scale." title="The shared link includes your date of birth and scale">Share</button><button class="fullscreen" id="fullscreen" aria-label="Fullscreen" title="Fullscreen"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="fsPath" d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/></svg></button></div></footer><span class="sr" id="announce" aria-live="polite"></span>
+<div class="legend" id="legend" aria-label="Life stages"></div><footer><div class="scale-meta"><span class="scale-info" id="scaleInfo"></span><span class="scale-note">A thought experiment, not a forecast.</span></div><div class="zoom" role="group" aria-label="Time scale"><button id="minus" aria-label="Zoom out">−</button><span class="unit" id="unit" aria-live="polite">Years</span><button id="plus" aria-label="Zoom in">+</button></div><div class="actions"><button class="text-view" id="text-view-open" type="button" aria-label="Open text view of timeline" title="Browse timeline as text"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><path d="M1.5 6h.01M1.5 12h.01M1.5 18h.01"/></svg></button><button class="theme-mode" id="themeMode" type="button" aria-label="Appearance: automatic. Activate to switch to light." title="Appearance is automatic; activate to switch to light.">Auto</button><button class="share" id="share" type="button" aria-label="Share this timeline. The link includes your date of birth and scale." title="The shared link includes your date of birth and scale">Share</button><button class="fullscreen" id="fullscreen" aria-label="Fullscreen" title="Fullscreen"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="fsPath" d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/></svg></button></div></footer><span class="sr" id="announce" aria-live="polite"></span>
 </main>
+<div id="share-feedback" role="status" aria-live="polite" aria-atomic="true" hidden></div>
 <dialog id="birth-dialog" aria-labelledby="birth-title" aria-describedby="birth-copy">
   <div class="birth-dialog-content">
     <h2 id="birth-title">When were you born?</h2>
@@ -316,11 +328,11 @@ const fmt=new Intl.NumberFormat('en-GB'), dateFmt=new Intl.DateTimeFormat('en-GB
 const phases=[{name:'Infancy',a:0,b:1,c:'#e59677'},{name:'Childhood',a:1,b:13,c:'#f0b33f'},{name:'Teen years',a:13,b:18,c:'#b2c96b'},{name:'Youth',a:18,b:30,c:'#45c0a0'},{name:'Adulthood',a:30,b:50,c:'#69b6d5'},{name:'Middle age',a:50,b:65,c:'#a994d7'},{name:'Later life',a:65,b:80,c:'#e18bad'},{name:'Old age',a:80,b:91,c:'#c4a18b'}];
 const seasons=[{name:'Winter',c:'#5ab9e4'},{name:'Spring',c:'#81bd5b'},{name:'Summer',c:'#f0b33f'},{name:'Autumn',c:'#e87753'}];
 const seasonNames=Object.fromEntries(seasons.map((s,i)=>[i,s.name]));
-let themeMode='auto',ink,accent,neutral,muted,future,line;const mono='ui-monospace,SFMono-Regular,Consolas,monospace';function syncPalette(){const css=getComputedStyle(document.documentElement),dark=themeMode==='dark'||(themeMode==='auto'&&!matchMedia('(prefers-color-scheme: light)').matches);ink=css.getPropertyValue('--ink').trim();accent=css.getPropertyValue('--accent').trim();neutral=css.getPropertyValue('--neutral').trim();muted=css.getPropertyValue('--muted').trim();future=css.getPropertyValue('--future').trim();line=css.getPropertyValue('--line').trim();el('themeColor').content=css.getPropertyValue('--paper').trim();const phaseColors=dark?['#e59677','#f0b33f','#b2c96b','#45c0a0','#69b6d5','#a994d7','#e18bad','#c4a18b']:['#995940','#a66a13','#647b32','#13775e','#24678b','#66558c','#a05278','#70534e'],seasonColors=dark?['#5ab9e4','#81bd5b','#f0b33f','#e87753']:['#326e9b','#47813e','#a66a13','#ad5032'];phases.forEach((p,i)=>p.c=phaseColors[i]);seasons.forEach((p,i)=>p.c=seasonColors[i]);}function setThemeMode(mode){themeMode=['auto','light','dark'].includes(mode)?mode:'auto';if(themeMode==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=themeMode;syncPalette();cache=[];update();const button=el('themeMode'),next=themeMode==='auto'?'light':themeMode==='light'?'dark':'auto',label=themeMode[0].toUpperCase()+themeMode.slice(1);button.textContent=label;button.setAttribute('aria-label',`Theme mode: ${label.toLowerCase()}. Activate for ${next==='auto'?'automatic device theme':`${next} theme`}`);button.setAttribute('aria-pressed',String(themeMode!=='auto'));button.title=next==='auto'?'Follow your device appearance':`Use ${next} theme`;}syncPalette();
+let themeMode='auto',ink,accent,neutral,muted,future,line;const mono='ui-monospace,SFMono-Regular,Consolas,monospace';function syncPalette(){const css=getComputedStyle(document.documentElement),dark=themeMode==='dark'||(themeMode==='auto'&&!matchMedia('(prefers-color-scheme: light)').matches);ink=css.getPropertyValue('--ink').trim();accent=css.getPropertyValue('--accent').trim();neutral=css.getPropertyValue('--neutral').trim();muted=css.getPropertyValue('--muted').trim();future=css.getPropertyValue('--future').trim();line=css.getPropertyValue('--line').trim();el('themeColor').content=css.getPropertyValue('--paper').trim();const phaseColors=dark?['#e59677','#f0b33f','#b2c96b','#45c0a0','#69b6d5','#a994d7','#e18bad','#c4a18b']:['#995940','#a66a13','#647b32','#13775e','#24678b','#66558c','#a05278','#70534e'],seasonColors=dark?['#5ab9e4','#81bd5b','#f0b33f','#e87753']:['#326e9b','#47813e','#a66a13','#ad5032'];phases.forEach((p,i)=>p.c=phaseColors[i]);seasons.forEach((p,i)=>p.c=seasonColors[i]);}function setThemeMode(mode){themeMode=['auto','light','dark'].includes(mode)?mode:'auto';if(themeMode==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=themeMode;syncPalette();cache=[];update();const button=el('themeMode'),next=themeMode==='auto'?'light':themeMode==='light'?'dark':'auto',label=themeMode[0].toUpperCase()+themeMode.slice(1),state=themeMode==='auto'?'automatic':themeMode;button.textContent=label;button.setAttribute('aria-label',`Appearance: ${state}. Activate to switch to ${next}.`);button.removeAttribute('aria-pressed');button.title=`Appearance is ${state}; activate to switch to ${next}.`;}syncPalette();
 function utc(y,m,d){const t=new Date(0);t.setUTCFullYear(y,m,d);return +t;}
 function localToday(){const d=new Date();return utc(d.getFullYear(),d.getMonth(),d.getDate());}
 function iso(t){const d=new Date(t);return `${String(d.getUTCFullYear()).padStart(4,'0')}-${String(d.getUTCMonth()+1).padStart(2,'0')}-${String(d.getUTCDate()).padStart(2,'0')}`;}
-const WHEEL_ROW=36, monthWheelValues=Array.from({length:12},(_,i)=>({value:i+1,label:wheelMonthFmt.format(utc(2026,i,1))}));
+const WHEEL_ROW=44, monthWheelValues=Array.from({length:12},(_,i)=>({value:i+1,label:wheelMonthFmt.format(utc(2026,i,1))}));
 const wheelStates={day:{node:el('wheel-day'),values:[],index:0,timer:0,suppressUntil:0},month:{node:el('wheel-month'),values:[],index:0,timer:0,suppressUntil:0},year:{node:el('wheel-year'),values:[],index:0,timer:0,suppressUntil:0}};
 let pickerDate={day:1,month:1,year:1990},requiredBirthChoice=false;
 function yearWheelValues(){const firstYear=1900,maxYear=new Date(today).getUTCFullYear();return Array.from({length:Math.max(0,maxYear-firstYear+1)},(_,i)=>({value:firstYear+i,label:String(firstYear+i)}));}
@@ -343,7 +355,7 @@ function applySharedTimeline(){const params=new URLSearchParams(location.hash.sl
 applySharedTimeline();
 function anniversary(age){const d=new Date(birth),y=d.getUTCFullYear()+age,m=d.getUTCMonth(),day=Math.min(d.getUTCDate(),new Date(utc(y,m+1,0)).getUTCDate());return utc(y,m,day);}
 function periods(l){if(cache[l])return cache[l];let result=[],cursor=birth;while(cursor<end){const d=new Date(cursor),y=d.getUTCFullYear(),m=d.getUTCMonth();let next,title,group=y,slot=m,base=neutral,age;
-if(l===0){age=result.length;next=age<90?anniversary(age+1):end;const p=phaseFor(age);title=age===90?'Age 90 · one final day':`${age}–${age+1} years · ${p.name}`;base=p.c;group=age;}
+if(l===0){age=result.length;next=age<90?anniversary(age+1):end;const p=phaseFor(age);title=age===90?'Age 90 · one final day':`${age}-${age+1} years · ${p.name}`;base=p.c;group=age;}
 if(l===1){const sm=m<2?11:m<5?2:m<8?5:m<11?8:11,sy=m<2?y-1:y;slot=({11:0,2:1,5:2,8:3})[sm];group=sm===11?sy+1:sy;next=utc(sy,sm+3,1);title=seasons[slot].name+' '+group;base=seasons[slot].c;}
 if(l===2){next=utc(y,m+1,1);title=monthFmt.format(cursor);}
 if(l===3){next=cursor+(7-((d.getUTCDay()+6)%7))*DAY;title='Week';slot=m;}
@@ -501,13 +513,13 @@ function draw(now=performance.now()){
   if(index>=0&&items[index]){const [x,y]=pos(index),frame=size+2*Math.max(1,Math.min(4,pitch*.2));ctx.strokeStyle=ink;ctx.lineWidth=Math.max(.7,Math.min(1.5,pitch*.08));ctx.strokeRect(x-frame/2,y-frame/2,frame,frame);}
   if(activeTransition)frame=requestAnimationFrame(draw);
 }
-function updateLegend(){const node=el('legend');node.replaceChildren();node.hidden=level>1;node.classList.toggle('season',level===1);node.setAttribute('aria-label',level===0?'Life stages, percentage completed':'Seasons, lived and remaining');if(level===0){phases.forEach(p=>{const cell=document.createElement('div');cell.className='key';cell.style.setProperty('--dot',p.c);cell.title=`Ages ${p.a}–${p.b===91?90:p.b-1} · ${phaseCompletion(p)}% completed`;cell.innerHTML=`<i class="key-dot" aria-hidden="true"></i><span class="key-name">${p.name}</span><strong class="key-data">${phaseCompletion(p)}%</strong>`;node.append(cell);});}else if(level===1){seasons.forEach((p,i)=>{const done=items.filter(v=>v.slot===i&&v.status===0).length,left=items.filter(v=>v.slot===i&&v.status!==0).length;const cell=document.createElement('div');cell.className='key';cell.style.setProperty('--dot',p.c);cell.title=`${done} lived · ${left} remaining (includes the current season)`;cell.innerHTML=`<i class="key-dot" aria-hidden="true"></i><span class="key-name">${p.name}</span><strong class="key-data"><span class="pair" aria-label="${done} completed"><i class="mark" aria-hidden="true"></i>${done}</span><span class="pair" aria-label="${left} remaining"><i class="mark open" aria-hidden="true"></i>${left}</span></strong>`;node.append(cell);});}}
+function updateLegend(){const node=el('legend');node.replaceChildren();node.hidden=level>1;node.classList.toggle('season',level===1);node.setAttribute('aria-label',level===0?'Life stages, percentage completed':'Seasons, lived and remaining');if(level===0){phases.forEach(p=>{const cell=document.createElement('div');cell.className='key';cell.style.setProperty('--dot',p.c);cell.title=`Ages ${p.a}-${p.b===91?90:p.b-1} · ${phaseCompletion(p)}% completed`;cell.innerHTML=`<i class="key-dot" aria-hidden="true"></i><span class="key-name">${p.name}</span><strong class="key-data">${phaseCompletion(p)}%</strong>`;node.append(cell);});}else if(level===1){seasons.forEach((p,i)=>{const done=items.filter(v=>v.slot===i&&v.status===0).length,left=items.filter(v=>v.slot===i&&v.status!==0).length;const cell=document.createElement('div');cell.className='key';cell.style.setProperty('--dot',p.c);cell.title=`${done} lived · ${left} remaining (includes the current season)`;cell.innerHTML=`<i class="key-dot" aria-hidden="true"></i><span class="key-name">${p.name}</span><strong class="key-data"><span class="pair" aria-label="${done} completed"><i class="mark" aria-hidden="true"></i>${done}</span><span class="pair" aria-label="${left} remaining"><i class="mark open" aria-hidden="true"></i>${left}</span></strong>`;node.append(cell);});}}
 function setLevel(l,animate=false){const next=Math.min(4,Math.max(0,l)),fromLevel=level,fromItems=items,fromLayout=layout,interrupted=!!activeTransition;if(next!==level)cancelTransition();level=next;items=periods(level);selected=hover=-1;el('tooltip').hidden=true;el('unit').textContent=units[level];el('scaleInfo').textContent=level===0?'90 years + 1 day':`1 dot = 1 ${['year','season','month','week','day'][level]}`;updateLegend();el('minus').disabled=level===0;el('plus').disabled=level===4;geometry();if(animate&&next!==fromLevel&&!interrupted&&!motionQuery.matches)startScaleTransition(fromItems,fromLayout,items,layout,fromLevel,next);}
 function update(){const t=Date.parse(dateInput.value+'T00:00:00Z');if(!Number.isFinite(t)||t>today||!dateInput.validity.valid)return;cancelTransition();birth=t;end=anniversary(90)+DAY;birthValue.textContent=dateFmt.format(t);el('endDate').textContent='Until '+dateFmt.format(end);cache=[];el('elapsed').textContent=fmt.format(Math.max(0,(today-birth)/DAY));el('remaining').textContent=fmt.format(Math.max(0,(end-today)/DAY));setLevel(level);}
 function pick(e){const rect=stage.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top;let best=-1,dist=Infinity;const reach=layout.pitch*.64;for(let i=0;i<layout.points.length;i++){const p=layout.points[i],dx=x-p.x,dy=y-p.y,d=dx*dx+dy*dy;if(Math.max(Math.abs(dx),Math.abs(dy))<=reach&&d<dist){dist=d;best=i;}}return best;}
 function periodTitle(item){return level===4?dateFmt.format(item.start):item.title;}
-function show(i){const tip=el('tooltip');if(i<0||!items[i]){tip.hidden=true;return;}const p=items[i],interval=level===4?'':` · ${dateFmt.format(p.start)} – ${dateFmt.format(p.end-DAY)}`;tip.textContent=periodTitle(p)+interval+(p.status===2?' · In progress':p.status===1?' · Ahead':' · Lived');tip.hidden=false;const [x,y]=pos(i);tip.style.left=Math.max(4,Math.min(width-tip.offsetWidth-4,x-tip.offsetWidth/2))+'px';tip.style.top=Math.max(3,Math.min(height-tip.offsetHeight-3,y-layout.size/2-tip.offsetHeight-8))+'px';}
-function renderTextPage(){const pageCount=Math.max(1,Math.ceil(items.length/TEXT_PAGE_SIZE));textPage=Math.max(0,Math.min(pageCount-1,textPage));const first=textPage*TEXT_PAGE_SIZE,last=Math.min(items.length,first+TEXT_PAGE_SIZE),fragment=document.createDocumentFragment();for(let i=first;i<last;i++){const item=items[i],titleText=periodTitle(item),date=level===4?'':`${dateFmt.format(item.start)} – ${dateFmt.format(item.end-DAY)}`,state=item.status===2?'In progress':item.status===1?'Remaining':'Completed',row=document.createElement('li'),button=document.createElement('button'),title=document.createElement('span'),range=document.createElement('span'),status=document.createElement('span');button.type='button';button.className='text-period-button';button.dataset.index=String(i);button.setAttribute('aria-label',[titleText,date,state].filter(Boolean).join('. ')+(i===selected?'. Selected':''));if(i===selected)button.setAttribute('aria-current','true');title.className='text-period-title';title.textContent=titleText;range.className='text-period-dates';range.textContent=date;range.hidden=!date;status.className='text-period-state';status.dataset.status=item.status===2?'current':'other';status.textContent=state;button.append(title,range,status);row.append(button);fragment.append(row);}textPeriods.replaceChildren(fragment);textPageStatus.textContent=`${units[level]} · periods ${first+1}–${last} of ${items.length}`;textPrev.disabled=textPage===0;textNext.disabled=textPage>=pageCount-1;}
+function show(i){const tip=el('tooltip');if(i<0||!items[i]){tip.hidden=true;return;}const p=items[i],interval=level===4?'':` · ${dateFmt.format(p.start)} - ${dateFmt.format(p.end-DAY)}`;tip.textContent=periodTitle(p)+interval+(p.status===2?' · In progress':p.status===1?' · Ahead':' · Lived');tip.hidden=false;const [x,y]=pos(i);tip.style.left=Math.max(4,Math.min(width-tip.offsetWidth-4,x-tip.offsetWidth/2))+'px';tip.style.top=Math.max(3,Math.min(height-tip.offsetHeight-3,y-layout.size/2-tip.offsetHeight-8))+'px';}
+function renderTextPage(){const pageCount=Math.max(1,Math.ceil(items.length/TEXT_PAGE_SIZE));textPage=Math.max(0,Math.min(pageCount-1,textPage));const first=textPage*TEXT_PAGE_SIZE,last=Math.min(items.length,first+TEXT_PAGE_SIZE),fragment=document.createDocumentFragment();for(let i=first;i<last;i++){const item=items[i],titleText=periodTitle(item),date=level===4?'':`${dateFmt.format(item.start)} - ${dateFmt.format(item.end-DAY)}`,state=item.status===2?'In progress':item.status===1?'Remaining':'Completed',row=document.createElement('li'),button=document.createElement('button'),title=document.createElement('span'),range=document.createElement('span'),status=document.createElement('span');button.type='button';button.className='text-period-button';button.dataset.index=String(i);button.setAttribute('aria-label',[titleText,date,state].filter(Boolean).join('. ')+(i===selected?'. Selected':''));if(i===selected)button.setAttribute('aria-current','true');title.className='text-period-title';title.textContent=titleText;range.className='text-period-dates';range.textContent=date;range.hidden=!date;status.className='text-period-state';status.dataset.status=item.status===2?'current':'other';status.textContent=state;button.append(title,range,status);row.append(button);fragment.append(row);}textPeriods.replaceChildren(fragment);textPageStatus.textContent=`${units[level]} · periods ${first+1}-${last} of ${items.length}`;textPrev.disabled=textPage===0;textNext.disabled=textPage>=pageCount-1;}
 function openTextView(){textPage=selected>=0?Math.floor(selected/TEXT_PAGE_SIZE):0;renderTextPage();textDialog.showModal();requestAnimationFrame(()=>textTitle.focus({preventScroll:true}));}
 function selectTextPeriod(index){if(!Number.isInteger(index)||!items[index])return;selected=index;hover=-1;show(index);el('announce').textContent=el('tooltip').textContent;queue();focusAfterTextDialog='stage';textDialog.close();}
 stage.addEventListener('pointermove',e=>{hover=pick(e);show(hover);queue();});stage.addEventListener('pointerleave',()=>{hover=-1;show(selected);queue();});stage.addEventListener('click',e=>{selected=pick(e);show(selected);queue();});dateInput.addEventListener('change',update);birthOpen.addEventListener('click',()=>openBirthPicker(false));Object.entries(wheelStates).forEach(([name,state])=>{state.node.addEventListener('scroll',()=>handleWheelScroll(name));state.node.addEventListener('click',e=>{const option=e.target.closest('.wheel-option');if(option)selectWheel(name,Number(option.dataset.index),true);});state.node.addEventListener('keydown',e=>handleWheelKey(name,e));});birthCancel.addEventListener('click',()=>{if(!requiredBirthChoice)birthDialog.close();});birthDialog.addEventListener('cancel',e=>{if(requiredBirthChoice)e.preventDefault();});birthDialog.addEventListener('close',()=>{if(!requiredBirthChoice)birthOpen.focus({preventScroll:true});});birthConfirm.addEventListener('click',()=>{if(birthConfirm.disabled)return;dateInput.value=`${String(pickerDate.year).padStart(4,'0')}-${String(pickerDate.month).padStart(2,'0')}-${String(pickerDate.day).padStart(2,'0')}`;requiredBirthChoice=false;update();birthDialog.close();});
@@ -517,7 +529,8 @@ document.addEventListener('keydown',e=>{if(e.target===dateInput||birthDialog.ope
 let lastWheel=0;stage.addEventListener('wheel',e=>{e.preventDefault();if(performance.now()-lastWheel>280){lastWheel=performance.now();setLevel(level+(e.deltaY<0?1:-1),true);}},{passive:false});el('minus').onclick=()=>setLevel(level-1,true);el('plus').onclick=()=>setLevel(level+1,true);
 el('themeMode').onclick=()=>setThemeMode(themeMode==='auto'?'light':themeMode==='light'?'dark':'auto');
 function shareTimelineURL(){const url=new URL(location.href);url.hash=new URLSearchParams({birth:dateInput.value,scale:String(level)}).toString();return url.href;}
-el('share').onclick=async()=>{const url=shareTimelineURL(),data={title:'The Last Dot. You are here.',text:'One life, viewed at five scales. This link includes the selected date and scale.',url};try{if(navigator.share){await navigator.share(data);el('announce').textContent='Timeline shared. The link includes the selected date and scale.';}else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(url);el('announce').textContent='Timeline link copied. It includes the selected date and scale.';}else el('announce').textContent='Sharing is unavailable in this browser.';}catch(e){if(e.name!=='AbortError')el('announce').textContent='Could not share this timeline.';}};
+const shareFeedback=el('share-feedback');let shareFeedbackTimer=0;function showShareFeedback(message){shareFeedback.textContent=message;shareFeedback.hidden=false;clearTimeout(shareFeedbackTimer);shareFeedbackTimer=setTimeout(()=>{shareFeedback.hidden=true;},4500);}
+el('share').onclick=async()=>{const url=shareTimelineURL(),data={title:'The Last Dot. You are here.',text:'One life, viewed at five scales. This link includes the selected date and scale.',url};try{if(navigator.share){await navigator.share(data);showShareFeedback('Timeline shared. The link includes the selected date and scale.');}else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(url);showShareFeedback('Timeline link copied. It includes the selected date and scale.');}else showShareFeedback('Sharing is unavailable in this browser.');}catch(e){if(e.name!=='AbortError')showShareFeedback('Could not share this timeline.');}};
 const fs=el('fullscreen');fs.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();}catch(e){fs.title='Fullscreen is not available in this browser';}};document.addEventListener('fullscreenchange',()=>{const active=!!document.fullscreenElement;fs.setAttribute('aria-label',active?'Exit fullscreen':'Fullscreen');fs.title=fs.getAttribute('aria-label');el('fsPath').setAttribute('d',active?'M3 9h6V3m12 6h-6V3M9 21v-6H3m12 6v-6h6':'M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6');});if(!document.documentElement.requestFullscreen)fs.hidden=true;
 new ResizeObserver(()=>{geometry();el('tooltip').hidden=true;}).observe(stage);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){if(frame)cancelAnimationFrame(frame);frame=0;if(activeTransition)activeTransition.lastTime=0;}else queue();});motionQuery.addEventListener('change',()=>{if(motionQuery.matches)cancelTransition();});matchMedia('(prefers-color-scheme: light)').addEventListener('change',()=>{if(themeMode==='auto'){syncPalette();cache=[];update();}});update();openBirthPicker(true);if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"||location.hostname==="127.0.0.1"))navigator.serviceWorker.register("./sw.js").catch(()=>{});setInterval(()=>{const t=localToday();if(t!==today){today=t;dateInput.max=iso(today);if(birthDialog.open)updateBirthSummary();update();}},30000);
 (async()=>{

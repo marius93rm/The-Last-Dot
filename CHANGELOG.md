@@ -17,6 +17,7 @@
 - Raised light-theme control and future-dot contrast; smoke tests now check text, borders and timeline colors in every theme mode.
 - Verified that reduced-motion preferences skip new WebGL transitions and cancel an active one.
 - Added direct keyboard-navigation checks for timeline arrows, Home, End and screen-reader announcements.
+- Increased mobile control and date-wheel hit areas, kept short viewports from clipping the interface, and added visible share feedback with clearer theme state announcements.
 
 ## 1.0.0
 

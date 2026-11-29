@@ -17,6 +17,7 @@ The app is a self-contained HTML page. `periods()` generates chronological half-
 - The smoke suite checks theme text and control contrast at 4.5:1 or greater, and control edges and meaningful timeline colors at 3:1 or greater against their adjacent backgrounds.
 - A shared link may contain `#birth=YYYY-MM-DD&scale=N`. The fragment is read locally on page load; it is added only when the visitor chooses Share. The date is not sent to the server as part of the page request.
 - The visual timeline is a canvas. Its text view exposes 50 chronological periods at a time, with date ranges and completion states; selecting an entry focuses the corresponding visual dot.
+- Interactive controls and date-wheel rows have 44 CSS-pixel hit areas. On short viewports, the page can scroll instead of clipping the interface, and mobile layouts respect the device safe area. Share results appear in a temporary status message announced to assistive technology.
 - The web app manifest and service worker use paths relative to the app, including on the GitHub Pages subpath. The worker caches the HTML shell and app icons, uses the network when available, and serves the shell from Cache Storage after an offline navigation. It does not cache the birth date or the cross-origin Three.js module; the renderer falls back to Canvas when that module cannot load.
 - For dates beyond the hypothetical end, the remaining count is zero. The end is not a prediction.
 
