@@ -28,4 +28,4 @@ gh repo edit "$repo" --add-topic 'threejs,javascript,data-visualization,memento-
 git push origin v1.0.0
 gh release create v1.0.0 --repo "$repo" --verify-tag --title 'The Last Dot · 1.0.0' --notes-file CHANGELOG.md
 printf '\nRepository: https://github.com/%s\n' "$repo"
-printf 'Optional: enable Pages from Settings → Pages → Deploy from a branch → main / (root).\n'
+printf 'Optional: enable Pages from Settings → Pages → Build and deployment → Source → GitHub Actions.\n'
